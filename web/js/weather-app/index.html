@@ -10,10 +10,10 @@
   [x] 1. Botón para pedir los datos -> "Get Weather"
   [x] 2. Select con options de ciudades de lista
   [x] 3. Si no hay ciudad seleccionada, el botón no pide datos
-  [ ] 4. Si hay ciudad seleccionada se crean los elementos que listan: 
+  [x] 4. Si hay ciudad seleccionada se crean los elementos que listan: 
      img, temp, etc..
-  [ ] 5. Función asíncrona que pide los datos => async / await
-  [ ] 6. La ciudad es param de la fn async
+  [x] 5. Función asíncrona que pide los datos => async / await
+  [x] 6. La ciudad es param de la fn async
 
   Parte 2
 
@@ -28,7 +28,15 @@
         <div id="container">
             <h1>Weather App</h1>
             <div id="data-container">
-                <p>Elementos cuanto recibamos datos de la Weather API</p>
+                <h2 id="city-name" class="hidden"></h2>
+                <img id="weather-icon" class="hidden" src="#" alt="img">
+                <div id="main-temperature" class="hidden">main temp</div>
+                <div id="feels-like" class="hidden">feels-like</div>
+                <div id="humidity" class="hidden">humidity</div>
+                <div id="wind" class="hidden">wind</div>
+                <div id="wind-gust" class="hidden">wind-gust</div>
+                <div id="weather-main" class="hidden">weather-main </div>
+                <div id="location" class="hidden">location</div>
             </div>
             <div id="btn-container">
                 <form>
