@@ -6,13 +6,14 @@
     <link rel="stylesheet" href="styles.css">
   </head>
   <!--
-  1. Botón para pedir los datos -> "Get Weather"
-  2. Select con options de ciudades de lista
-  3. Si no hay ciudad seleccionada, el botón no pide datos
-  4. Si hay ciudad seleccionada se crean los elementos que listan: 
+  Parte 1
+  [x] 1. Botón para pedir los datos -> "Get Weather"
+  [x] 2. Select con options de ciudades de lista
+  [x] 3. Si no hay ciudad seleccionada, el botón no pide datos
+  [ ] 4. Si hay ciudad seleccionada se crean los elementos que listan: 
      img, temp, etc..
-  5. Función asíncrona que pide los datos => async / await
-  6. La ciudad es param de la fn async
+  [ ] 5. Función asíncrona que pide los datos => async / await
+  [ ] 6. La ciudad es param de la fn async
 
   Parte 2
 
@@ -23,7 +24,29 @@
   11. Para los campos undefined mostramos N/A
   -->
   <body>
-
+    <main>
+        <div id="container">
+            <h1>Weather App</h1>
+            <div id="data-container">
+                <p>Elementos cuanto recibamos datos de la Weather API</p>
+            </div>
+            <div id="btn-container">
+                <form>
+                    <label for="">Selecciona ciudad:</label>
+                    <select name="" id="">
+                        <option value=""></option>
+                        <option value="new york">New York</option>
+                        <option value="los angeles">Los Angeles</option>
+                        <option value="chicago">Chicago</option>
+                        <option value="paris">Paris</option>
+                        <option value="tokyo">Tokyo</option>
+                        <option value="london">London</option>
+                    </select>
+                    <button id="get-weather-btn" onclick="showWeather(event)">Pedir datos</button>
+                </form>
+            </div>
+        </div>
+    </main>
     <script src="script.js"></script>
   </body>
 </html>
