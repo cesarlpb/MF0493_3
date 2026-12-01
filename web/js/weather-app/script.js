@@ -23,7 +23,8 @@ async function getWeather(city){
     }
     const data = await res.json()
     
-    const h2 = $("city-name")
+    // location - h2
+    const h2 = $("location")
     h2.textContent = data.name ?? "N/A"
     h2.className = ''
 
@@ -50,13 +51,20 @@ async function getWeather(city){
     h.textContent = "Humidity: " + humidity + " %"
     h.className = ''
     // wind
-
+    const w = $("wind")
+    const wind = data.wind.speed ?? "N/A"
+    w.textContent = "Wind: " + wind
+    w.className = ''
     // wind-gust
-
+    const wg = $("wind-gust")
+    const windGust = data.wind.gust ?? "N/A"
+    wg.textContent = "Wind gust: " + windGust
+    wg.className = ''
     // weather-main
-
-    // location
-
+    const wm = $("weather-main")
+    const weatherMain = data.weather[0].main ?? "N/A"
+    wm.textContent = "Weather main: " + weatherMain
+    wm.className = ''
 }
 
 $("form").addEventListener("submit", (event) => {
