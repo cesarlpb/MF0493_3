@@ -2,6 +2,14 @@ import './App.css'
 
 function App() {
 
+  // Colocar las funciones que tenemos en script.js
+  
+  // Adaptar las funciones a React
+  
+  // Cambiar el fetch => actualice estado
+  
+  // Controlar el submit
+
   return (
     <>
       <main>
