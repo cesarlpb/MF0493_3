@@ -1,14 +1,23 @@
+import { useState, useRef } from 'react'
 import './App.css'
+import getWeather from './script'
 
 function App() {
+  const [weather, setWeather] = useState(null)
+  const selectRef = useRef(null)
 
-  // Colocar las funciones que tenemos en script.js
-  
-  // Adaptar las funciones a React
-  
-  // Cambiar el fetch => actualice estado
-  
-  // Controlar el submit
+  async function showWeather(city) {
+    if (!city.trim()) return
+    const data = await getWeather(city.trim())
+    if(!data) return
+    setWeather(data)
+  }
+
+  function onSubmit(event) {
+    event.preventDefault()
+    console.log("city: ", selectRef.current.value)
+    showWeather(selectRef.current.value)
+  }
 
   return (
     <>
@@ -16,20 +25,50 @@ function App() {
         <div id="container">
           <h1>Weather App</h1>
           <div id="data-container">
-            <h2 id="location" class="hidden"></h2>
-            <img id="weather-icon" class="hidden" src="#" alt="img"/>
-              <div id="main-temperature" class="hidden">main temp</div>
-              <div id="feels-like" class="hidden">feels-like</div>
-              <div id="humidity" class="hidden">humidity</div>
-              <div id="wind" class="hidden">wind</div>
-              <div id="wind-gust" class="hidden">wind-gust</div>
-              <div id="weather-main" class="hidden">weather-main </div>
-              <div id="location" class="hidden">location</div>
+            <h2 id="location" className={weather ? "" : "hidden"}>
+              {weather?.name ?? "N/A"}
+            </h2>
+            <img 
+              id="weather-icon" 
+              className={weather ? "" : "hidden"} 
+              src={weather ? weather?.weather?.[0]?.icon : "#"}
+              alt={weather ? weather?.weather?.[0]?.description : "N/A"}
+            />
+            <div 
+              id="main-temperature" 
+              className={weather ? "" : "hidden"}>
+                Temperature: {weather?.main?.temp ?? "N/A"} °C
+            </div>
+            <div 
+              id="feels-like" 
+              className={weather ? "" : "hidden"}>
+                Feels like: {weather?.main?.feels_like ?? "N/A"} °C
+            </div>
+            <div 
+              id="humidity" 
+              className={weather ? "" : "hidden"}>
+              Humidity: {weather?.main?.humidity ?? "N/A"} %
+            </div>
+            <div 
+              id="wind" 
+              className={weather ? "" : "hidden"}>
+              Wind: {weather?.wind?.speed ?? "N/A"} m/s
+            </div>
+            <div 
+              id="wind-gust" 
+              className={weather ? "" : "hidden"}>
+                Wind Gust: {weather?.wind?.gust ?? "N/A"} m/s
+            </div>
+            <div 
+              id="weather-main" 
+              className={weather ? "" : "hidden"}>
+              Weather: {weather?.weather?.[0]?.main ?? "N/A"}
+            </div>
           </div>
           <div id="btn-container">
-            <form id="form">
+            <form id="form" onSubmit={onSubmit}>
               <label for="">Selecciona ciudad:</label>
-              <select name="" id="select">
+              <select name="" id="select" ref={selectRef}>
                 <option value=""></option>
                 <option value="new york">New York</option>
                 <option value="los angeles">Los Angeles</option>

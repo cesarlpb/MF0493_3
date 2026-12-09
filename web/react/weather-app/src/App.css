@@ -33,3 +33,6 @@ h1, h2 {
     /* Esta propiedad oculta el elemento pero si ocupa un espacio en el HTML: */
     visibility: hidden;
 }
+div {
+  color: black;
+}
